@@ -2,13 +2,14 @@
 
 # hogworks
 
-Skills for finding the bugs and slow paths that green tests miss. Portable Agent Skills for **Claude Code, Codex, Cursor, and other compatible coding agents**.
+Skills for finding the bugs, stalls and slow paths that green tests miss. Portable Agent Skills for **Claude Code, Codex, Cursor, and other compatible coding agents**.
 
 | Skill | Use it for | Modes |
 | --- | --- | --- |
 | [forage](skills/forage/SKILL.md) | Lifecycle bugs, stale state, and sequential awaits that stall independent work | `state`, `awaits`, or `both` (default). Read-only: findings with source evidence and proposed tickets, each requiring a failing regression test |
 | [array](skills/array/SKILL.md) | Hot data layouts, allocations, caches, and pointer chasing | `audit` (default, read-only) or `apply` (changes with before/after measurements) |
 | [nibble](skills/nibble/SKILL.md) | Over-fetching (whole rows, big jsonb, N+1) and work repeated per call (regexes, parsing, constants) | `audit` (default, read-only) or `apply` (changes with before/after measurements) |
+| [burrow](skills/burrow/SKILL.md) | Long stalls in stateful servers: one turn that grows with the fleet, work built then discarded, family-blind fast paths, and the method for fixing them (design pass, attribution, bars, staged A/B) | `hunt` (default, read-only audit) or `design` (read-only design pass for one known problem) |
 
 ## Install
 
@@ -37,6 +38,8 @@ Restart your agent if the new skills do not appear. Choose either the CLI instal
 /array audit src/index
 /array apply src/index
 /nibble audit src/routes
+/burrow hunt src/manager
+/burrow design "config reload stalls with 150 clients"
 ```
 
 ### Codex
@@ -48,6 +51,8 @@ $forage both src/server
 $array audit src/index
 $array apply src/index
 $nibble audit src/routes
+$burrow hunt src/manager
+$burrow design "config reload stalls with 150 clients"
 ```
 
 ### Cursor
@@ -59,6 +64,8 @@ In Agent chat, type `/` and select a skill, then add the mode and scope:
 /array audit src/index
 /array apply src/index
 /nibble audit src/routes
+/burrow hunt src/manager
+/burrow design "config reload stalls with 150 clients"
 ```
 
 ### Other coding agents

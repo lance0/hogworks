@@ -1,7 +1,7 @@
 {
   "name": "hogworks",
   "version": "0.1.0",
-  "description": "Hedgehog-themed agent skills that find lifecycle and concurrency bugs, slow data layouts, and wasted work on hot paths.",
+  "description": "Hedgehog-themed agent skills that find lifecycle and concurrency bugs, long stalls in stateful servers, slow data layouts, and wasted work on hot paths.",
   "author": {
     "name": "Lance Tuller",
     "url": "https://github.com/lance0"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/lance0/hogworks",
   "repository": "https://github.com/lance0/hogworks",
   "license": "MIT",
-  "keywords": ["skills", "code-review", "audit", "concurrency", "data-oriented-design", "performance", "database"]
+  "keywords": ["skills", "code-review", "audit", "concurrency", "data-oriented-design", "performance", "latency", "database"]
 }
